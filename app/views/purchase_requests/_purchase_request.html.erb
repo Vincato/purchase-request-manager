@@ -1,0 +1,37 @@
+<div id="<%= dom_id purchase_request %>">
+  <div>
+    <strong>Request code:</strong>
+    <%= purchase_request.request_code %>
+  </div>
+
+  <div>
+    <strong>Title:</strong>
+    <%= purchase_request.title %>
+  </div>
+
+  <div>
+    <strong>Requester name:</strong>
+    <%= purchase_request.requester_name %>
+  </div>
+
+  <div>
+    <strong>Department:</strong>
+    <%= purchase_request.department&.name %>
+  </div>
+
+  <div>
+    <strong>Currency:</strong>
+    <%= purchase_request.currency&.code %>
+  </div>
+
+  <div>
+    <strong>Amount:</strong>
+    <%= purchase_request.amount %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= purchase_request.status %>
+  </div>
+
+</div>

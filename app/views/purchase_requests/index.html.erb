@@ -1,0 +1,116 @@
+<h1>Purchase Request</h1>
+
+<%= form_with url: purchase_requests_path,
+              method: :get,
+              local: true,
+              class: "row g-3 mb-4 align-items-end" do %>
+
+  <div class="col-md-3">
+    <%= select_tag :statusFilter,
+      options_for_select(
+        [["-- All Statuses --", ""]] +
+        @status_list.map { |s| [s, s] },
+        @status_filter
+      ),
+      class: "form-control" %>
+  </div>
+
+  <div class="col-md-3">
+    <%= select_tag :departmentFilter,
+      options_from_collection_for_select(
+        @departments,
+        :id,
+        :name,
+        @department_filter
+      ),
+      include_blank: "-- All Departments --",
+      class: "form-control" %>
+  </div>
+
+  <div class="col-md-3 d-flex gap-2 align-items-start">
+
+    <!-- APPLY FILTER -->
+    <button type="submit"
+            class="btn btn-sm btn-primary"
+            title="Apply filters">
+      <i class="bi bi-funnel"></i>
+    </button>
+
+    <!-- RESET FILTER -->
+    <%= link_to purchase_requests_path,
+                class: "btn btn-sm btn-secondary",
+                title: "Reset filters" do %>
+      <i class="bi bi-x-circle"></i>
+    <% end %>
+
+  </div>
+
+<% end %>
+
+<p>
+  <!-- CREATE -->
+  <%= link_to new_purchase_request_path,
+              class: "btn btn-success mb-2",
+              title: "Create New" do %>
+    <i class="bi bi-plus-circle"></i>
+  <% end %>
+</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Request code</th>
+      <th>Title</th>
+      <th>Requester</th>
+      <th>Department</th>
+      <th>Amount</th>
+      <th>Currency</th>
+      <th>Status</th>
+      <th>Created</th>
+      <th>Updated</th>
+      <th>Azioni</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @purchase_requests.each do |item| %>
+      <tr>
+        <td><%= item.request_code %></td>
+        <td><%= item.title %></td>
+        <td><%= item.requester_name %></td>
+        <td><%= item.department&.name %></td>
+        <td><%= item.amount %></td>
+        <td><%= item.currency&.code %></td>
+        <td><%= item.status.upcase %></td>
+        <td><%= l(item.created_at) if item.created_at %></td>
+        <td><%= l(item.updated_at) if item.updated_at %></td>
+
+        <td>
+          <!-- EDIT / MODIFICA -->
+          <%= link_to edit_purchase_request_path(item),
+                      class: "btn btn-sm btn-primary mb-1",
+                      title: "Modifica" do %>
+            <i class="bi bi-pencil"></i>
+          <% end %>
+
+          <!-- DETAILS / DETTAGLI -->
+          <%= link_to purchase_request_path(item),
+                      class: "btn btn-sm btn-info text-white mb-1",
+                      title: "Dettagli" do %>
+            <i class="bi bi-eye"></i>
+          <% end %>
+
+          <!-- DELETE / ELIMINA -->
+          <%= button_to purchase_request_path(item),
+                        method: :delete,
+                        data: { confirm: "Sei sicuro di voler eliminare questo record?" },
+                        class: "btn btn-sm btn-danger",
+                        title: "Elimina",
+                        form_class: "d-inline" do %>
+            <i class="bi bi-trash"></i>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,11 @@
+<% content_for :title, "New purchase request" %>
+
+<h1>New purchase request</h1>
+
+<%= render "form", purchase_request: @purchase_request %>
+
+<br>
+
+<div>
+  <%= link_to "Back to purchase requests", purchase_requests_path %>
+</div>

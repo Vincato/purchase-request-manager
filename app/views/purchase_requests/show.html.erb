@@ -1,0 +1,108 @@
+<h1>Details</h1>
+
+<div>
+  <h4>PurchaseRequest</h4>
+  <hr />
+  <dl class="row">
+    <dt class="col-sm-2">Request code</dt>
+    <dd class="col-sm-10"><%= @purchase_request.request_code %></dd>
+
+    <dt class="col-sm-2">Title</dt>
+    <dd class="col-sm-10"><%= @purchase_request.title %></dd>
+
+    <dt class="col-sm-2">Requester name</dt>
+    <dd class="col-sm-10"><%= @purchase_request.requester_name %></dd>
+
+    <dt class="col-sm-2">Department</dt>
+    <dd class="col-sm-10"><%= @purchase_request.department&.name %></dd>
+
+    <dt class="col-sm-2">Amount</dt>
+    <dd class="col-sm-10"><%= @purchase_request.amount %></dd>
+
+    <dt class="col-sm-2">Currency</dt>
+    <dd class="col-sm-10"><%= @purchase_request.currency&.code %></dd>
+
+    <dt class="col-sm-2">Status</dt>
+    <dd class="col-sm-10"><%= @purchase_request.status.upcase %></dd>
+
+    <dt class="col-sm-2">Created at</dt>
+    <dd class="col-sm-10">
+      <%= @purchase_request.created_at&.strftime("%d/%m/%Y %H:%M") %>
+    </dd>
+
+    <dt class="col-sm-2">Updated at</dt>
+    <dd class="col-sm-10">
+  <%= @purchase_request.updated_at.strftime("%d/%m/%Y %H:%M") if @purchase_request.updated_at %>
+</dd>
+  </dl>
+</div>
+
+<% if flash[:alert].present? %>
+  <div class="alert alert-warning">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<%# --- Bottoni cambio stato, equivalenti a ChangeStatus in ASP --- %>
+
+<% if @purchase_request.draft? %>
+  <div class="mb-3">
+    <%= form_with url: change_status_purchase_request_path(@purchase_request),
+                  method: :post,
+                  class: "d-inline",
+                  local: true do %>
+      <%= hidden_field_tag :newStatus, "submitted" %>
+
+      <button type="submit"
+              class="btn btn-sm btn-primary"
+              title="Send for approval">
+        <i class="bi bi-send"></i> Submit
+      </button>
+    <% end %>
+  </div>
+
+<% elsif @purchase_request.submitted? %>
+  <div class="mb-3">
+    <%= form_with url: change_status_purchase_request_path(@purchase_request),
+                  method: :post,
+                  class: "d-inline",
+                  local: true do %>
+      <%= hidden_field_tag :newStatus, "approved" %>
+
+      <button type="submit"
+              class="btn btn-sm btn-success"
+              title="Approve request">
+        <i class="bi bi-check-circle"></i> Approve
+      </button>
+    <% end %>
+
+    <%= form_with url: change_status_purchase_request_path(@purchase_request),
+                  method: :post,
+                  class: "d-inline ms-2",
+                  local: true do %>
+      <%= hidden_field_tag :newStatus, "rejected" %>
+
+      <button type="submit"
+              class="btn btn-sm btn-danger"
+              title="Reject request">
+        <i class="bi bi-x-circle"></i> Reject
+      </button>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="mt-3">
+  <% if @purchase_request.draft? || @purchase_request.submitted? %>
+    <%= link_to edit_purchase_request_path(@purchase_request),
+                class: "btn btn-sm btn-secondary",
+                title: "Edit" do %>
+      <i class="bi bi-pencil"></i> Edit
+    <% end %>
+  <% end %>
+
+  <%= link_to purchase_requests_path,
+              class: "btn btn-sm btn-outline-secondary ms-2",
+              title: "Back to list" do %>
+    <i class="bi bi-arrow-left"></i> Back
+  <% end %>
+</div>
